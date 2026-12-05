@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahna S | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            script: ['Caveat', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --amber-core: #EA580C;
+      --amber-glow: #F97316;
+      --amber-soft: #FB923C;
+      --obsidian: #060403;
+      --surface: #0E0A08;
+    }
+    body {
+      background-color: var(--obsidian);
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    .outer-studio-frame {
+      background:
+        radial-gradient(circle at 22% 48%, rgba(234, 88, 12, 0.42), transparent 46%),
+        radial-gradient(circle at 82% 18%, rgba(249, 115, 22, 0.22), transparent 42%),
+        linear-gradient(145deg, #2A0E03 0%, #120602 52%, #070403 100%);
+    }
+    .inner-portfolio-window {
+      background:
+        radial-gradient(circle at 24% 55%, rgba(194, 65, 12, 0.36), transparent 45%),
+        linear-gradient(95deg, #160904 0%, #090605 46%, #050404 100%);
+      box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(251, 146, 60, 0.14);
+    }
+    .script-accent {
+      font-family: 'Caveat', cursive;
+      color: #FB923C;
+    }
+    .amber-card {
+      background: rgba(18, 12, 9, 0.85);
+      border: 1px solid rgba(251, 146, 60, 0.16);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .amber-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(251, 146, 60, 0.55);
+      box-shadow: 0 18px 36px -14px rgba(234, 88, 12, 0.28);
+    }
+    .page-section {
+      animation: fadeSlide 0.35s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .nav-link.active-page {
+      color: #FB923C;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-orange-500/30 selection:text-orange-200">
+
+  <!-- Warm Amber Backdrop -->
+  <div class="outer-studio-frame min-h-screen py-6 sm:py-10 px-4 sm:px-8 flex flex-col justify-between">
+    <div class="max-w-6xl mx-auto w-full">
+
+      <!-- Top Editorial Showcase Header -->
+      <div class="text-center mb-6 sm:mb-8 relative">
+        <div class="inline-block relative">
+          <h2 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white select-none">
+            Portfolio
+          </h2>
+          <span class="script-accent text-3xl sm:text-5xl font-bold block -mt-4 sm:-mt-5 rotate-[-2deg] drop-shadow">
+            Shahna S
+          </span>
+        </div>
+      </div>
+
+      <!-- Main Framed Multi-Page Window -->
+      <div class="inner-portfolio-window rounded-2xl sm:rounded-3xl overflow-hidden border border-orange-500/15">
+
+        <!-- Top Navigation Bar -->
+        <header class="px-6 sm:px-10 py-5 flex flex-wrap items-center justify-between gap-4 border-b border-white/5 bg-black/25 backdrop-blur-sm">
+          <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group">
+            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center text-white font-mono text-xs font-bold shadow-md shadow-orange-600/30">
+              S
+            </span>
+            <span class="font-semibold tracking-tight text-white group-hover:text-orange-300 transition text-sm sm:text-base">
+              Shahna S
+            </span>
+          </button>
+
+          <nav class="flex flex-wrap items-center gap-4 sm:gap-7 text-xs sm:text-sm text-stone-300">
+            <button data-page="home" class="nav-link active-page hover:text-orange-300 transition">Home</button>
+            <button data-page="about" class="nav-link hover:text-orange-300 transition">About</button>
+            <button data-page="portfolio" class="nav-link hover:text-orange-300 transition">Portfolio</button>
+            <button data-page="testimonials" class="nav-link hover:text-orange-300 transition">Testimonials</button>
+            <button data-page="contact" class="nav-link hover:text-orange-300 transition">Contact</button>
+          </nav>
+
+          <button onclick="navigateTo('contact')" class="px-4 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-xs sm:text-sm font-medium transition shadow-md shadow-orange-600/25">
+            Let's Talk
+          </button>
+        </header>
+
+        <!-- PAGE 1: HOME -->
+        <main id="page-home" class="page-section px-6 sm:px-12 py-12 sm:py-16">
+          <div class="grid lg:grid-cols-12 gap-10 items-center min-h-[430px]">
+
+            <!-- Left Editorial Visual Panel -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="w-full max-w-sm rounded-2xl p-6 sm:p-7 border border-orange-400/20 bg-gradient-to-b from-orange-950/55 via-stone-950/85 to-black/95 relative overflow-hidden">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-orange-600 to-amber-400 flex items-center justify-center text-stone-950 font-extrabold text-2xl mb-5 shadow-lg shadow-orange-600/30">
+                  SS
+                </div>
+                <p class="font-mono text-[11px] uppercase tracking-widest text-orange-300/90 mb-1">
+                  MCA Graduate &bull; 8.26 CGPA
+                </p>
+                <h3 class="text-xl font-bold text-white mb-3">
+                  AI/ML, Data Science &amp; Analytics
+                </h3>
+                <p class="text-stone-400 text-xs sm:text-sm leading-relaxed mb-5">
+                  Building data-driven solutions, NLP &amp; ML workflows, SQL analytics, and structured business requirements across English, Tamil &amp; Malayalam.
+                </p>
+                <div class="grid grid-cols-2 gap-2.5 text-center font-mono">
+                  <div class="rounded-xl bg-white/[0.04] border border-white/10 p-2.5">
+                    <p class="text-orange-400 font-bold text-sm">1,470+</p>
+                    <p class="text-[10px] text-stone-400">SQL Records Analyzed</p>
+                  </div>
+                  <div class="rounded-xl bg-white/[0.04] border border-white/10 p-2.5">
+                    <p class="text-amber-300 font-bold text-sm">AI &amp; Data</p>
+                    <p class="text-[10px] text-stone-400">ML, NLP &amp; Analytics</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Hero Typography & CTAs -->
+            <div class="lg:col-span-7 space-y-5 lg:pl-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-mono tracking-wider uppercase text-stone-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
+                Open to AI/ML, Data Science &amp; Analytics Roles
+              </div>
+
+              <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.08]">
+                Hi, I'm <span class="script-accent text-5xl sm:text-7xl font-bold tracking-normal">Shahna.</span>
+              </h1>
+
+              <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.15em] text-stone-400">
+                AI / ML &bull; Data Science &bull; Data Analytics &bull; Business Analysis
+              </p>
+
+              <p class="text-stone-300 text-sm sm:text-base max-w-xl leading-relaxed border-l-2 border-orange-500/60 pl-4">
+                I turn raw datasets, speech &amp; text pipelines, and business workflows into actionable insights and practical AI-enabled software — clear, considered, and built for real impact.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                <button onclick="navigateTo('portfolio')" class="px-5 py-2.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-sm font-semibold transition shadow-lg shadow-orange-600/25">
+                  View Portfolio &rarr;
+                </button>
+                <button onclick="navigateTo('contact')" class="px-5 py-2.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-stone-200 text-sm font-medium transition flex items-center gap-2">
+                  <span>&#9993;</span> Contact Me
+                </button>
+                <a href="Shahna.pdf" download="Shahna_S_Resume.pdf" class="px-4 py-2.5 rounded-lg text-xs font-mono text-orange-300 hover:text-orange-200 underline underline-offset-4">
+                  Resume PDF &#8595;
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </main>
+
+        <!-- PAGE 2: ABOUT -->
+        <section id="page-about" class="page-section hidden px-6 sm:px-12 py-12 space-y-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-6">
+            <div>
+              <p class="font-mono text-xs text-orange-400 uppercase tracking-widest mb-1">01 / About</p>
+              <h2 class="text-3xl sm:text-4xl font-bold text-white">Data, intelligence &amp; <span class="script-accent text-4xl sm:text-5xl">clear execution.</span></h2>
+            </div>
+            <button onclick="navigateTo('portfolio')" class="text-xs font-mono text-orange-300 hover:text-orange-200">
+              See projects in action &rarr;
+            </button>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="amber-card rounded-2xl p-6 space-y-3">
+              <p class="font-mono text-xs text-orange-400">AI, ML &amp; DATA SCIENCE</p>
+              <h3 class="text-lg font-bold text-white">Models, NLP &amp; Pipelines</h3>
+              <p class="text-sm text-stone-300 leading-relaxed">
+                Hands-on with Python, Pandas, NumPy, Scikit-learn, speech-to-text, NLP summarization, data preprocessing, and GenAI data workflows.
+              </p>
+            </div>
+
+            <div class="amber-card rounded-2xl p-6 space-y-3">
+              <p class="font-mono text-xs text-amber-300">DATA &amp; BUSINESS ANALYSIS</p>
+              <h3 class="text-lg font-bold text-white">SQL, Insights &amp; Workflows</h3>
+              <p class="text-sm text-stone-300 leading-relaxed">
+                SQLite &amp; MySQL querying, exploratory data analysis, user stories, RBAC workflows, gap analysis, and stakeholder-ready reporting.
+              </p>
+            </div>
+
+            <div class="amber-card rounded-2xl p-6 space-y-3">
+              <p class="font-mono text-xs text-orange-400">EDUCATION &amp; EXP</p>
+              <h3 class="text-lg font-bold text-white">MCA (8.26) &amp; Internships</h3>
+              <p class="text-sm text-stone-300 leading-relaxed">
+                MCA from KTU (2024–2026), BCA (8.49 CGPA), NoviTech R&amp;D internship (Jul–Aug 2026), Tata GenAI Data Analytics simulation, and ICT Academy AI/Robotics.
+              </p>
+            </div>
+          </div>
+
+          <div class="amber-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-stone-300">
+            <div><span class="text-orange-400">CERTIFICATIONS:</span> AWS ML/AI &amp; Prompt Eng, Cisco Data Science, NPTEL Cloud, Infosys BPM</div>
+            <div><span class="text-orange-400">LANGUAGES:</span> English &bull; Tamil &bull; Malayalam</div>
+          </div>
+        </section>
+
+        <!-- PAGE 3: PORTFOLIO -->
+        <section id="page-portfolio" class="page-section hidden px-6 sm:px-12 py-12 space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
+            <div>
+              <p class="font-mono text-xs text-orange-400 uppercase tracking-widest mb-1">02 / Selected Work</p>
+              <h2 class="text-3xl sm:text-4xl font-bold text-white">Projects &amp; <span class="script-accent text-4xl sm:text-5xl">Case Studies</span></h2>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button data-work="all" class="work-filter px-3.5 py-1.5 rounded-lg text-xs font-mono bg-orange-600 text-white font-semibold">All (4)</button>
+              <button data-work="aiml-ds" class="work-filter px-3.5 py-1.5 rounded-lg text-xs font-mono bg-white/[0.05] text-stone-300 hover:text-white border border-white/10">AI / ML &amp; Data Science</button>
+              <button data-work="analytics-apps" class="work-filter px-3.5 py-1.5 rounded-lg text-xs font-mono bg-white/[0.05] text-stone-300 hover:text-white border border-white/10">SQL Analytics &amp; Apps</button>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <article class="work-item amber-card rounded-2xl p-6 flex flex-col justify-between" data-type="aiml-ds">
+              <div>
+                <div class="flex justify-between items-center text-xs font-mono text-orange-300 mb-2">
+                  <span>AI / NLP &amp; WORKFLOW AUTOMATION</span>
+                  <span class="text-stone-400">2026</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">VOX — AI-Powered Meeting &amp; Workflow System</h3>
+                <p class="text-sm text-stone-300 leading-relaxed mb-4">
+                  Built a speech-to-text and NLP summarization pipeline to automate meeting minutes and action items alongside Kanban tracking and RBAC.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs font-mono">
+                <span class="text-stone-400">Python &bull; ASR &bull; NLP</span>
+                <a href="https://github.com/Shahnasha" target="_blank" class="text-orange-400 hover:text-orange-300">GitHub &#8599;</a>
+              </div>
+            </article>
+
+            <article class="work-item amber-card rounded-2xl p-6 flex flex-col justify-between" data-type="analytics-apps">
+              <div>
+                <div class="flex justify-between items-center text-xs font-mono text-amber-300 mb-2">
+                  <span>DATA SCIENCE &amp; SQL ANALYTICS</span>
+                  <span class="text-stone-400">2026</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">HR Employee Attrition Analysis</h3>
+                <p class="text-sm text-stone-300 leading-relaxed mb-4">
+                  Analyzed 1,470 employee records in SQLite, revealing overtime nearly tripled attrition risk (30.5% vs. 10.4%) and guiding retention insights.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs font-mono">
+                <span class="text-stone-400">SQL &bull; SQLite &bull; Data Insights</span>
+                <a href="https://github.com/Shahnasha" target="_blank" class="text-orange-400 hover:text-orange-300">GitHub &#8599;</a>
+              </div>
+            </article>
+
+            <article class="work-item amber-card rounded-2xl p-6 flex flex-col justify-between" data-type="analytics-apps">
+              <div>
+                <div class="flex justify-between items-center text-xs font-mono text-orange-300 mb-2">
+                  <span>WORKFLOWS &amp; DJANGO</span>
+                  <span class="text-stone-400">2025</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">SmartRoots — Child Development Web App</h3>
+                <p class="text-sm text-stone-300 leading-relaxed mb-4">
+                  Structured role-based workflows across Admin, Therapist, and Parent personas with a normalized MySQL schema and REST endpoints.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs font-mono">
+                <span class="text-stone-400">Django &bull; MySQL &bull; RBAC</span>
+                <a href="https://github.com/Shahnasha" target="_blank" class="text-orange-400 hover:text-orange-300">GitHub &#8599;</a>
+              </div>
+            </article>
+
+            <article class="work-item amber-card rounded-2xl p-6 flex flex-col justify-between" data-type="aiml-ds">
+              <div>
+                <div class="flex justify-between items-center text-xs font-mono text-amber-300 mb-2">
+                  <span>AI LOGIC &amp; EMBEDDED SYSTEMS</span>
+                  <span class="text-stone-400">2024</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">RGB Graphics Representation using AI Logic</h3>
+                <p class="text-sm text-stone-300 leading-relaxed mb-4">
+                  Connected Python AI logic to microcontroller hardware for low-latency, synchronized real-time RGB visual output.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs font-mono">
+                <span class="text-stone-400">Python &bull; AI Logic &bull; Hardware</span>
+                <a href="https://github.com/Shahnasha" target="_blank" class="text-orange-400 hover:text-orange-300">GitHub &#8599;</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- PAGE 4: TESTIMONIALS -->
+        <section id="page-testimonials" class="page-section hidden px-6 sm:px-12 py-12 space-y-8">
+          <div class="border-b border-white/10 pb-6">
+            <p class="font-mono text-xs text-orange-400 uppercase tracking-widest mb-1">03 / Feedback &amp; Collaboration</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">How teams <span class="script-accent text-4xl sm:text-5xl">work with me.</span></h2>
+          </div>
+
+          <div class="amber-card rounded-2xl p-7 sm:p-9 max-w-3xl space-y-5">
+            <div class="flex flex-wrap gap-2">
+              <button data-quote="0" class="quote-btn px-3 py-1 rounded-full text-xs font-mono bg-orange-600 text-white">Data &amp; ML Mindset</button>
+              <button data-quote="1" class="quote-btn px-3 py-1 rounded-full text-xs font-mono bg-white/[0.05] text-stone-300 border border-white/10">Analytical Clarity</button>
+              <button data-quote="2" class="quote-btn px-3 py-1 rounded-full text-xs font-mono bg-white/[0.05] text-stone-300 border border-white/10">Team Collaboration</button>
+            </div>
+            <blockquote id="quote-text" class="text-lg sm:text-xl text-stone-100 leading-relaxed italic">
+              "Shahna pairs data exploration and AI/ML fundamentals with clean engineering structure, turning raw inputs into usable features and clear findings."
+            </blockquote>
+            <div id="quote-author" class="text-xs font-mono text-orange-300">
+              &mdash; AI / ML &amp; Data Science Focus
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 5: CONTACT -->
+        <section id="page-contact" class="page-section hidden px-6 sm:px-12 py-12">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <p class="font-mono text-xs text-orange-400 uppercase tracking-widest">04 / Contact</p>
+              <h2 class="text-3xl sm:text-4xl font-bold text-white">Have a role or project in mind?</h2>
+              <p class="text-sm text-stone-300 leading-relaxed">
+                Let's connect for AI/ML, Data Science, Data Analyst, or Business Analyst opportunities.
+              </p>
+
+              <button onclick="copyEmail()" class="w-full px-4 py-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-mono text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2">
+                <span id="copy-label">Copy shashahna2027@gmail.com</span>
+              </button>
+
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=shashahna2027@gmail.com" target="_blank" rel="noopener" class="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-orange-300 font-mono text-xs sm:text-sm font-medium transition flex items-center justify-center gap-2">
+                <span>&#9993;</span> Quick Compose in Gmail Web &#8599;
+              </a>
+
+              <div class="amber-card rounded-xl p-4 text-xs font-mono text-stone-300 space-y-1.5">
+                <p>Phone: <a href="tel:+919489032050" class="text-orange-300 hover:underline">+91 9489032050</a></p>
+                <p>LinkedIn: <a href="https://linkedin.com/in/shahna-sha" target="_blank" class="text-orange-300 hover:underline">linkedin.com/in/shahna-sha</a></p>
+                <p>GitHub: <a href="https://github.com/Shahnasha" target="_blank" class="text-orange-300 hover:underline">github.com/Shahnasha</a></p>
+              </div>
+            </div>
+
+            <form id="inquiry-form" class="lg:col-span-7 amber-card rounded-2xl p-6 space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-mono text-stone-400 mb-1">Your Name</label>
+                  <input id="inq-name" type="text" required placeholder="Hiring Manager / Team Lead" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/10 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-orange-400">
+                </div>
+                <div>
+                  <label class="block text-xs font-mono text-stone-400 mb-1">Role / Topic</label>
+                  <input id="inq-role" type="text" placeholder="AI/ML / Data Science / Data Analyst" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/10 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-orange-400">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-mono text-stone-400 mb-1">Message</label>
+                <textarea id="inq-msg" rows="3" required placeholder="Share role details, interview timelines, or project scope..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/10 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-orange-400"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span id="inq-status" class="text-xs font-mono text-orange-300"></span>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button type="button" id="mailto-btn" class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-stone-200 font-medium text-xs sm:text-sm transition">
+                    Mail App
+                  </button>
+                  <button type="submit" class="px-5 py-2.5 rounded-xl bg-white text-stone-950 hover:bg-orange-200 font-semibold text-xs sm:text-sm transition">
+                    Open in Gmail Web &rarr;
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Bottom Showcase Footer Strip -->
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 px-2 text-xs sm:text-sm font-mono">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=shashahna2027@gmail.com" target="_blank" rel="noopener" class="text-stone-200/90 hover:text-white transition">
+          shashahna2027@gmail.com
+        </a>
+
+        <button onclick="nextPage()" class="script-accent text-3xl sm:text-4xl font-bold flex items-center gap-2 hover:translate-x-1 transition">
+          <span>Swipe</span>
+          <span class="font-sans text-xl">&rarr;</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const pages = ['home', 'about', 'portfolio', 'testimonials', 'contact'];
+    let currentPageIndex = 0;
+
+    function navigateTo(pageName) {
+      const idx = pages.indexOf(pageName);
+      if (idx === -1) return;
+      currentPageIndex = idx;
+
+      pages.forEach(p => {
+        const el = document.getElementById(`page-${p}`);
+        if (el) el.classList.toggle('hidden', p !== pageName);
+      });
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('active-page', btn.dataset.page === pageName);
+      });
+    }
+
+    function nextPage() {
+      currentPageIndex = (currentPageIndex + 1) % pages.length;
+      navigateTo(pages[currentPageIndex]);
+    }
+
+    document.querySelectorAll('.nav-link').forEach(btn => {
+      btn.addEventListener('click', () => navigateTo(btn.dataset.page));
+    });
+
+    // Portfolio category filter
+    document.querySelectorAll('.work-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.work-filter').forEach(b => {
+          b.className = 'work-filter px-3.5 py-1.5 rounded-lg text-xs font-mono bg-white/[0.05] text-stone-300 hover:text-white border border-white/10';
+        });
+        btn.className = 'work-filter px-3.5 py-1.5 rounded-lg text-xs font-mono bg-orange-600 text-white font-semibold';
+
+        const filter = btn.dataset.work;
+        document.querySelectorAll('.work-item').forEach(item => {
+          item.style.display = (filter === 'all' || item.dataset.type === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Testimonials switcher
+    const quotes = [
+      {
+        text: '"Shahna pairs data exploration and AI/ML fundamentals with clean engineering structure, turning raw inputs into usable features and clear findings."',
+        author: '— AI / ML & Data Science Focus'
+      },
+      {
+        text: '"Turns raw tables into straightforward takeaways—highlighting what matters most, why a trend happens, and what action makes sense next."',
+        author: '— Data & SQL Analytics Focus'
+      },
+      {
+        text: '"Dependable, structured, and easy to collaborate with across technical and non-technical stakeholders, with clear communication in English, Tamil, and Malayalam."',
+        author: '— Stakeholder & Team Collaboration'
+      }
+    ];
+
+    document.querySelectorAll('.quote-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.quote-btn').forEach(b => {
+          b.className = 'quote-btn px-3 py-1 rounded-full text-xs font-mono bg-white/[0.05] text-stone-300 border border-white/10';
+        });
+        btn.className = 'quote-btn px-3 py-1 rounded-full text-xs font-mono bg-orange-600 text-white';
+        const q = quotes[Number(btn.dataset.quote)];
+        document.getElementById('quote-text').textContent = q.text;
+        document.getElementById('quote-author').textContent = q.author;
+      });
+    });
+
+    // Copy email
+    function copyEmail() {
+      navigator.clipboard.writeText('shashahna2027@gmail.com');
+      const label = document.getElementById('copy-label');
+      label.textContent = 'Copied to clipboard!';
+      setTimeout(() => { label.textContent = 'Copy shashahna2027@gmail.com'; }, 2400);
+    }
+
+    function buildDraftParams() {
+      const name = document.getElementById('inq-name').value.trim();
+      const role = document.getElementById('inq-role').value.trim();
+      const msg = document.getElementById('inq-msg').value.trim();
+      const subject = encodeURIComponent(`Opportunity${role ? ` - ${role}` : ''}${name ? ` (from ${name})` : ''}`);
+      const body = encodeURIComponent(`Hi Shahna,\n\n${msg}\n\nBest,\n${name || 'Recruiter'}`);
+      return { subject, body };
+    }
+
+    // Primary: Open pre-filled draft directly in browser Gmail
+    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const { subject, body } = buildDraftParams();
+      document.getElementById('inq-status').textContent = 'Opening Gmail compose tab...';
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=shashahna2027@gmail.com&su=${subject}&body=${body}`;
+      window.open(gmailUrl, '_blank', 'noopener');
+    });
+
+    // Secondary: Open native device Mail app
+    document.getElementById('mailto-btn').addEventListener('click', () => {
+      const form = document.getElementById('inquiry-form');
+      if (!form.reportValidity()) return;
+      const { subject, body } = buildDraftParams();
+      document.getElementById('inq-status').textContent = 'Opening default mail app...';
+      window.location.href = `mailto:shashahna2027@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
